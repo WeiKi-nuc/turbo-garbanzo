@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "file-backup-system"
+version = "1.0.0"
+description = "文件元数据备份工具"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-asyncio>=0.21.0",
+    "httpx>=0.24.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--tb=short",
+    "--strict-markers",
+    "--ignore=data",
+    "--ignore=converted_files",
+    "--ignore=metadata_reports",
+    "--ignore=raw_files",
+    "--ignore=scan_target",
+    "--ignore=search_results",
+]
+markers = [
+    "unit: 单元测试",
+    "integration: 集成测试",
+    "slow: 慢速测试",
+    "concurrent: 并发测试",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+[tool.coverage.run]
+source = [
+    "core",
+    "utils",
+    "config",
+    "test_api.py",
+]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/data/*",
+    "*/converted_files/*",
+    "*/metadata_reports/*",
+    "*/raw_files/*",
+    "*/scan_target/*",
+    "*/search_results/*",
+]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "pass",
+    "...",
+]
+show_missing = true
+skip_covered = false
+fail_under = 80
+precision = 2
+
+[tool.coverage.html]
+directory = "coverage_html_report"
+title = "文件备份系统测试覆盖率报告"
+
+[tool.coverage.xml]
+output = "coverage.xml"
+
+[tool.setuptools]
+packages = ["core", "utils", "config"]
